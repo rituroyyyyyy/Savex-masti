@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savex masti (CMIT) 2027 — Digital Invitation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B2545;
+      --navy-2: #122E52;
+      --teal: #0EA5A4;
+      --cyan: #0EA5E9;
+      --mint: #8FE3C8;
+      --amber: #F59E0B;
+      --pink: #EC2F78;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--navy);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(14, 165, 233, 0.16), transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(245, 158, 11, 0.14), transparent 40%),
+        #EAF4F7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .font-script {
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+    }
+
+    /* Top rainbow ribbon under header */
+    .top-ribbon {
+      height: 5px;
+      background: linear-gradient(90deg, #0EA5E9 0%, #10B981 26%, #F59E0B 52%, #EC2F78 78%, #6366F1 100%);
+    }
+
+    /* Screen 1 tropical gradient card */
+    .hero-tropical {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.35), transparent 36%),
+        linear-gradient(125deg, #0EA5E9 0%, #18A9B8 46%, #7ADCC2 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      animation: screenIn 0.28s ease;
+    }
+    .screen.active {
+      display: block;
+    }
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes hurrayBounce {
+      0% { transform: scale(0.75) rotate(-3deg); opacity: 0; }
+      65% { transform: scale(1.06) rotate(1deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .hurray-anim {
+      animation: hurrayBounce 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Gentle shake animation for Digital Passport airplane */
+    @keyframes passportPlaneShake {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      20% { transform: rotate(-6deg) translateY(-2px); }
+      40% { transform: rotate(5deg) translateY(1px); }
+      60% { transform: rotate(-4deg) translateY(-1px); }
+      80% { transform: rotate(4deg) translateY(1px); }
+    }
+    .passport-plane-shake {
+      display: inline-block;
+      animation: passportPlaneShake 2.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    /* Animated flying airplanes & cloud drift above Screen 1 (3 distinct flight lanes) */
+    @keyframes planeGlidePrimary {
+      0% { transform: translateX(-18vw) translateY(8px) rotate(-4deg); opacity: 0; }
+      10% { opacity: 0.96; }
+      50% { transform: translateX(48vw) translateY(-9px) rotate(2deg); opacity: 1; }
+      90% { opacity: 0.96; }
+      100% { transform: translateX(118vw) translateY(4px) rotate(-2deg); opacity: 0; }
+    }
+    @keyframes planeGlideSecondary {
+      0% { transform: translateX(115vw) translateY(-6px) scaleX(-1) rotate(4deg); opacity: 0; }
+      12% { opacity: 0.78; }
+      55% { transform: translateX(42vw) translateY(10px) scaleX(-1) rotate(-2deg); opacity: 0.88; }
+      88% { opacity: 0.78; }
+      100% { transform: translateX(-20vw) translateY(-4px) scaleX(-1) rotate(3deg); opacity: 0; }
+    }
+    @keyframes planeGlideTertiary {
+      0% { transform: translateX(-22vw) translateY(12px) rotate(-2deg); opacity: 0; }
+      14% { opacity: 0.85; }
+      52% { transform: translateX(54vw) translateY(-5px) rotate(1deg); opacity: 0.95; }
+      88% { opacity: 0.85; }
+      100% { transform: translateX(122vw) translateY(6px) rotate(-3deg); opacity: 0; }
+    }
+    @keyframes cloudDrift {
+      0% { transform: translateX(-12%); }
+      50% { transform: translateX(12%); }
+      100% { transform: translateX(-12%); }
+    }
+    .plane-primary {
+      animation: planeGlidePrimary 15s linear infinite;
+    }
+    .plane-secondary {
+      animation: planeGlideSecondary 22s linear infinite;
+      animation-delay: -7s;
+    }
+    .plane-tertiary {
+      animation: planeGlideTertiary 18s linear infinite;
+      animation-delay: -11s;
+    }
+    .cloud-drift {
+      animation: cloudDrift 18s ease-in-out infinite;
+    }
+
+    /* Dark-navy calculator surface */
+    .calc-shell {
+      background:
+        radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.25), transparent 45%),
+        linear-gradient(155deg, #071C36 0%, #0B2545 62%, #081D37 100%);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="goToScreen(1)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0B2545] text-white text-xs sm:text-sm font-bold hover:bg-[#13355E] transition">
+          <span>🏠</span>
+          <span>Home</span>
+        </button>
+        <button type="button" onclick="goBack()" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-sky-100 text-[#0B2545] text-xs sm:text-sm font-bold hover:bg-sky-200 transition">
+          <span>← Back</span>
+        </button>
+      </div>
+
+      <nav aria-label="Steps" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button type="button" data-nav="1" onclick="goToScreen(1)" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition">01-Invitation</button>
+        <button type="button" data-nav="2" onclick="goToScreen(2)" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition">02-Qualification</button>
+        <button type="button" data-nav="3" onclick="goToScreen(3)" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition">03-Points System</button>
+        <button type="button" data-nav="4" onclick="goToScreen(4)" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition">04-Terms &amp; Conditions</button>
+      </nav>
+    </div>
+    <div class="top-ribbon"></div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
+    <!-- SCREEN 1: 01 - INVITATION -->
+    <section id="screen-1" class="screen active">
+      <div class="hero-tropical rounded-[1.75rem] p-5 sm:p-8 lg:p-10 shadow-2xl border border-white/50">
+        <!-- Animated Sky Flight Deck above the tropical banner (3 airplanes + 3 dashed contrail lanes) -->
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-32 sm:h-36 overflow-hidden z-10" aria-hidden="true">
+          <!-- Drifting clouds -->
+          <svg class="cloud-drift absolute top-2 left-[8%] w-36 h-12 text-white/35" viewBox="0 0 180 60" fill="currentColor">
+            <path d="M36 52h112a22 22 0 0 0 2-44 34 34 0 0 0-66-8 26 26 0 0 0-48 14A20 20 0 0 0 36 52Z" />
+          </svg>
+          <svg class="cloud-drift absolute top-6 right-[14%] w-28 h-10 text-white/25" style="animation-delay:-9s;" viewBox="0 0 180 60" fill="currentColor">
+            <path d="M36 52h112a22 22 0 0 0 2-44 34 34 0 0 0-66-8 26 26 0 0 0-48 14A20 20 0 0 0 36 52Z" />
+          </svg>
+
+          <!-- Dashed contrail lanes -->
+          <svg class="absolute top-4 left-0 w-full h-24 text-white/55" viewBox="0 0 1200 110" fill="none" preserveAspectRatio="none">
+            <path d="M-40 42 C 240 12, 460 66, 760 26 C 960 4, 1080 34, 1240 18" stroke="currentColor" stroke-width="2.5" stroke-dasharray="7 9" stroke-linecap="round" />
+            <path d="M1240 72 C 980 96, 720 44, 430 82 C 220 106, 90 66, -40 84" stroke="currentColor" stroke-width="2" stroke-dasharray="6 10" stroke-linecap="round" />
+            <path d="M-40 94 C 280 76, 560 106, 860 64 C 1020 42, 1130 68, 1240 58" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 11" stroke-linecap="round" />
+          </svg>
+
+          <!-- Airplane 1: Primary gliding airplane -->
+          <div class="plane-primary absolute top-3 left-0 flex items-center gap-1.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#0B2545]/85 text-[#F59E0B] text-[10px] font-extrabold uppercase tracking-wider border border-amber-300/40 shadow">
+              CMIT 2027 Flight
+            </span>
+            <svg class="w-9 h-9 sm:w-11 sm:h-11 text-white drop-shadow-md" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" transform="rotate(90 12 12)" />
+            </svg>
+          </div>
+
+          <!-- Airplane 2: Secondary high-altitude return airplane -->
+          <div class="plane-secondary absolute top-14 left-0">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#FFF066] drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" transform="rotate(90 12 12)" />
+            </svg>
+          </div>
+
+          <!-- Airplane 3: Tertiary coastal cruiser -->
+          <div class="plane-tertiary absolute top-20 left-0 flex items-center gap-1">
+            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-amber-200 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" transform="rotate(90 12 12)" />
+            </svg>
+            <span class="px-2 py-0.5 rounded-full bg-white/85 text-[#0B2545] text-[9px] font-extrabold uppercase tracking-wider shadow">
+              Asia • Europe
+            </span>
+          </div>
+        </div>
+
+        <!-- Subtle palm leaf silhouette on bottom-right -->
+        <svg class="pointer-events-none absolute -bottom-10 -right-8 w-72 h-72 text-white/15" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+          <path d="M180 190C150 130 110 85 45 45C95 75 125 125 145 190H180ZM160 175C145 110 135 60 155 10C125 55 118 110 128 175H160ZM125 170C85 125 45 105 5 115C50 118 85 140 105 175H125Z" />
+        </svg>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pt-14 sm:pt-16">
+          <!-- Left Column -->
+          <div class="lg:col-span-7 space-y-4">
+            <h1 class="font-display text-3xl sm:text-5xl text-white leading-[1.03] drop-shadow-sm">
+              YOUR NEXT BIG<br />ADVENTURE STARTS HERE!
+            </h1>
+
+            <div class="rounded-2xl bg-[#0B2545] border-2 border-[#F59E0B] px-5 py-3.5 shadow-lg inline-block w-full sm:w-auto">
+              <p class="font-script text-3xl sm:text-4xl text-[#F59E0B] leading-none tracking-wide">
+                SAVEX MASTI (CMIT) 2027
+              </p>
+              <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.14em] text-sky-100 mt-1.5">
+                BUY HP. EARN POINTS. UNLOCK YOUR HOLIDAY!
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-[#0EA5E9]/75 backdrop-blur-sm border border-white/40 p-5 sm:p-6 shadow-md">
+              <p class="font-extrabold text-base sm:text-lg text-[#FFF066]">Dear Savex Partner,</p>
+              <p class="mt-2.5 text-sm sm:text-base font-semibold text-white leading-relaxed">
+                It's time to power up your HP Commercial Laptop and Desktop business and get ready for an exciting opportunity!
+              </p>
+              <p class="mt-2.5 text-sm sm:text-base font-semibold text-white leading-relaxed">
+                Achieve your business targets, earn qualification points and unlock your chance to be part of the Savex Masti 2027 celebration.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <div class="rounded-xl bg-[#EC2F78] text-white px-4 py-2.5 shadow-md">
+                <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wide leading-tight">
+                  🔥 THE COUNTDOWN TO AN EXCITING<br />JOURNEY BEGINS!
+                </p>
+              </div>
+              <div class="rounded-xl bg-[#0B2545] text-[#F59E0B] px-4 py-2.5 shadow-md border border-white/15">
+                <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wide leading-tight">
+                  📅 18 DECEMBER 2026 –<br />31 MARCH 2027
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <button type="button" onclick="goToScreen(2)" class="inline-flex items-center gap-2 rounded-xl bg-[#F59E0B] hover:bg-amber-400 text-[#0B2545] font-display text-sm sm:text-base px-6 py-3.5 shadow-lg border-2 border-[#0B2545]/20 transition active:scale-[0.99]">
+                <span>CLICK HERE TO EXPLORE THE SCHEME</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Digital Passport + Status Strip -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-2xl bg-[#0B2545] border-2 border-[#F59E0B] p-5 sm:p-6 text-white shadow-xl">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.18em] text-sky-300 font-bold">Digital Passport</p>
+                  <h2 class="font-display text-xl sm:text-2xl text-white mt-0.5">SAVEX MASTI 2027</h2>
+                </div>
+                <span class="passport-plane-shake text-3xl" aria-hidden="true">✈️</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 mt-4">
+                <div class="rounded-xl bg-[#13325A] border border-white/10 p-3">
+                  <p class="text-[10px] uppercase tracking-wider text-sky-200 font-bold">Scheme Period</p>
+                  <p class="text-xs sm:text-sm font-extrabold text-white mt-1">18 Dec 2026 – 31 Mar 2027</p>
+                </div>
+                <div class="rounded-xl bg-[#13325A] border border-white/10 p-3">
+                  <p class="text-[10px] uppercase tracking-wider text-sky-200 font-bold">Eligible Line</p>
+                  <p class="text-xs sm:text-sm font-extrabold text-[#F59E0B] mt-1">HP Commercial</p>
+                </div>
+              </div>
+
+              <div class="mt-3.5 rounded-xl bg-gradient-to-r from-[#1A4A5E] to-[#5E542B] border border-amber-300/30 p-3.5 flex items-center gap-3.5">
+                <div class="w-14 h-10 rounded-lg bg-slate-900 border border-sky-300/40 flex items-center justify-center shrink-0">
+                  <span class="px-1.5 py-0.5 rounded bg-sky-500 text-white font-extrabold text-[10px]">hp</span>
+                </div>
+                <div class="text-xs">
+                  <p class="font-extrabold uppercase tracking-wider text-[#FDE047]">Beachside Desk Ready</p>
+                  <p class="text-slate-100 mt-0.5">🧳 Suitcase Tag • 😎 Shades • 📷 Camera</p>
+                  <p class="text-sky-200">💻 HP Commercial Laptops &amp; Desktops</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white/95 px-4 py-3.5 shadow-md flex items-center justify-between gap-2 text-xs sm:text-sm font-extrabold text-[#0B2545]">
+              <span class="inline-flex items-center gap-1.5">🏖️ START YOUR JOURNEY</span>
+              <span class="text-[#F59E0B] tracking-widest" aria-hidden="true">•••••→</span>
+              <span class="inline-flex items-center gap-1.5">🌴 READY FOR MASTI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: 02 - QUALIFICATION / TERMS & CONDITIONS + MANDATORY CONSENT GATE -->
+    <section id="screen-2" class="screen">
+      <div class="bg-white rounded-[1.75rem] border border-slate-200 shadow-xl p-5 sm:p-8 lg:p-10">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-[#0B2545] text-xs font-extrabold uppercase tracking-wider">02-Qualification • Terms &amp; Conditions</span>
+            <h2 class="font-display text-2xl sm:text-4xl text-[#0B2545] mt-2">Official Scheme Terms &amp; Conditions</h2>
+          </div>
+          <p class="text-xs sm:text-sm font-semibold text-slate-500">Mandatory consent required to unlock Points System &amp; Celebration</p>
+        </div>
+
+        <ol class="space-y-2.5 text-sm sm:text-[15px] text-slate-800 list-decimal pl-5 sm:pl-6 max-h-[54vh] overflow-y-auto pr-3 bg-slate-50/70 rounded-2xl p-4 sm:p-5 border border-slate-200">
+          <li>Scheme period: 18 Dec 2026 to 31 Mar 2027.</li>
+          <li>Scheme is on purchase of HP Commercial Notebook and HP Commercial Desktop &amp; 72R bid (Enterprise TBM).</li>
+          <li>Purchases will be considered on net-off sales.</li>
+          <li>Purchases will be considered valid only after the goods have been paid for.</li>
+          <li>Purchase orders pending at Savex or product non-availability will not be considered as a reason for non-achievement of targets.</li>
+          <li>Foreign Travel Scheme (FTS) is subject to detailed Terms &amp; Conditions, including execution of an indemnity by the eligible participant prior to travel.</li>
+          <li>Tax deduction under Section 393(1) [Table: S. No. 8(iv)] (erstwhile Section 194R) shall apply, wherever applicable, on the value of benefits/perquisites under the FTS.</li>
+          <li>Partner will be eligible to redeem the scheme only after payment of TDS: approx. ₹15,000 for Asia and approx. ₹45,000 for Europe.</li>
+          <li>Only Owner, Partner &amp; Director can travel.</li>
+          <li>Any cheque defaults/delays in payment will automatically debar the Partner from the scheme.</li>
+          <li>The decision of Savex Technologies Pvt. Ltd., Head Office Mumbai, will be considered final in case of any disputes.</li>
+          <li>Savex Technologies Pvt. Ltd. reserves the right to withdraw or change the offer at any point without assigning any reason. If any partner is found misusing the scheme, the scheme will be cancelled for that partner.</li>
+          <li>No pro-rata settlement allowed.</li>
+          <li>Savex will not reimburse any cash against this scheme.</li>
+          <li>Travelling not as per scheduled dates will be considered willful debarment; no compensation will be given.</li>
+          <li>Foreign travel requires relevant documents and a valid passport for visa and other formalities. Savex will not be responsible if documents are not in order or are declined by a foreign embassy.</li>
+          <li>Travel hubs: Mumbai, Delhi, Chennai and Kolkata. The partner must reach the closest hub on their own.</li>
+        </ol>
+
+        <!-- Consent Gate -->
+        <div class="mt-6 rounded-2xl bg-amber-50 border-2 border-[#F59E0B]/60 p-4 sm:p-5">
+          <label for="consent-checkbox" class="flex items-start gap-3 cursor-pointer select-none">
+            <input id="consent-checkbox" type="checkbox" class="mt-1 h-5 w-5 rounded border-slate-400 text-[#0B2545] focus:ring-sky-500 cursor-pointer" />
+            <span class="text-sm sm:text-base font-extrabold text-[#0B2545]">
+              I have read and agree to all 17 Terms &amp; Conditions of the Savex Masti 2027 Foreign Travel Scheme.
+            </span>
+          </label>
+
+          <p id="consent-notice" class="mt-2.5 text-xs sm:text-sm font-bold text-rose-700" role="alert">
+            Please check the consent box above to unlock 03-Points System and 04-Terms &amp; Conditions Celebration.
+          </p>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="goToScreen(1)" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-[#0B2545] font-bold text-sm hover:bg-slate-50 transition">
+              ← Back to Invitation
+            </button>
+            <button id="consent-continue-btn" type="button" onclick="handleConsentContinue()" disabled aria-disabled="true" class="px-6 py-3 rounded-xl bg-[#0B2545] text-white font-display text-sm opacity-45 cursor-not-allowed transition">
+              Continue to Points System →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: 03 - POINTS SYSTEM & SIDE-BY-SIDE CALCULATOR -->
+    <section id="screen-3" class="screen space-y-6">
+      <!-- Full-width Points Matrix Card stacked above Calculator -->
+      <div class="bg-white rounded-[1.75rem] border border-slate-200 shadow-xl p-5 sm:p-8">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-amber-100 text-[#0B2545] text-xs font-extrabold uppercase tracking-wider">
+            🪙 Points Matrix &amp; Estimator
+          </span>
+          <h2 class="font-display text-2xl sm:text-4xl text-[#0B2545] mt-2.5 leading-tight">
+            SHOP SMART. EARN POINTS. GET CLOSER TO YOUR HOLIDAY!
+          </h2>
+          <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1.5">
+            Every eligible purchase brings you closer to your Savex Masti 2027 qualification target.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-6">
+          <!-- BNB Matrix Table -->
+          <div class="rounded-2xl border-2 border-[#0EA5E9]/40 bg-sky-50/40 p-4 sm:p-5">
+            <div class="flex items-center gap-3 mb-3.5">
+              <div class="w-10 h-10 rounded-xl bg-[#0B2545] text-sky-300 flex items-center justify-center text-lg shrink-0">💻</div>
+              <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-widest text-sky-700">Product Category</p>
+                <h3 class="font-display text-base sm:text-lg text-[#0B2545]">BNB — HP Commercial Laptops</h3>
+              </div>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-[#0B2545] text-white text-[11px] uppercase tracking-wider">
+                  <tr>
+                    <th class="py-2.5 px-3">Product</th>
+                    <th class="py-2.5 px-3">Series</th>
+                    <th class="py-2.5 px-3 text-center">Buy Units</th>
+                    <th class="py-2.5 px-3 text-center bg-[#F59E0B] text-[#0B2545]">Get Points</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 font-bold text-[#0B2545]">
+                  <tr>
+                    <td class="py-2.5 px-3">BNB</td>
+                    <td class="py-2.5 px-3">ALL ALC</td>
+                    <td class="py-2.5 px-3 text-center">4</td>
+                    <td class="py-2.5 px-3 text-center"><span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full bg-amber-400 text-[#0B2545] font-extrabold">🪙 1</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3">BNB</td>
+                    <td class="py-2.5 px-3">ALL PROBOOK &amp; 600</td>
+                    <td class="py-2.5 px-3 text-center">1</td>
+                    <td class="py-2.5 px-3 text-center"><span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full bg-amber-400 text-[#0B2545] font-extrabold">🪙 1</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3">BNB</td>
+                    <td class="py-2.5 px-3">REST ELITEBOOKS</td>
+                    <td class="py-2.5 px-3 text-center">1</td>
+                    <td class="py-2.5 px-3 text-center"><span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full bg-[#F59E0B] text-white font-extrabold">🪙 2</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- BPC Matrix Table -->
+          <div class="rounded-2xl border-2 border-[#F59E0B]/50 bg-amber-50/40 p-4 sm:p-5">
+            <div class="flex items-center gap-3 mb-3.5">
+              <div class="w-10 h-10 rounded-xl bg-[#F59E0B] text-[#0B2545] flex items-center justify-center text-lg shrink-0">🖥️</div>
+              <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-widest text-amber-700">Product Category</p>
+                <h3 class="font-display text-base sm:text-lg text-[#0B2545]">BPC — HP Desktops &amp; AIO</h3>
+              </div>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-[#0B2545] text-white text-[11px] uppercase tracking-wider">
+                  <tr>
+                    <th class="py-2.5 px-3">Product</th>
+                    <th class="py-2.5 px-3">Series</th>
+                    <th class="py-2.5 px-3 text-center">Buy Units</th>
+                    <th class="py-2.5 px-3 text-center bg-[#F59E0B] text-[#0B2545]">Get Points</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 font-bold text-[#0B2545]">
+                  <tr>
+                    <td class="py-2.5 px-3">BPC</td>
+                    <td class="py-2.5 px-3">ALL 200 SERIES DESKTOP</td>
+                    <td class="py-2.5 px-3 text-center">2</td>
+                    <td class="py-2.5 px-3 text-center"><span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full bg-amber-400 text-[#0B2545] font-extrabold">🪙 1</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3">BPC</td>
+                    <td class="py-2.5 px-3">REST ALL DT + AIO</td>
+                    <td class="py-2.5 px-3 text-center">1</td>
+                    <td class="py-2.5 px-3 text-center"><span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full bg-amber-400 text-[#0B2545] font-extrabold">🪙 1</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+          <div class="rounded-xl border-2 border-amber-300 bg-amber-50 px-4 py-3 text-center">
+            <p class="font-display text-xs sm:text-sm text-[#D97706] uppercase tracking-wide">
+              More Eligible Purchases = More Qualification Points!
+            </p>
+          </div>
+          <div class="rounded-xl bg-[#0B2545] px-4 py-3 text-center">
+            <p class="text-xs sm:text-sm font-extrabold text-[#F59E0B]">
+              Scheme will be applicable only on buying of MOQ product &amp; 72R bid (Enterprise TBM).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dark-Navy Self-Service Points Calculator Workspace -->
+      <div class="calc-shell rounded-[1.75rem] text-white p-5 sm:p-7 shadow-2xl border border-sky-900">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-white/15 pb-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F59E0B] text-[#0B2545] text-xs font-extrabold uppercase">
+              🧮 Self-Service Calculator
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl mt-2">Calculate Your Savex Masti Points</h2>
+            <p class="text-xs sm:text-sm text-sky-200 mt-1">
+              Adjust BNB and BPC quantities on the left and track both ASIA and NON-ASIA targets live in the sticky summary panel.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="resetCalculator()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-bold transition">
+              ↻ Reset Calculator
+            </button>
+            <button type="button" onclick="goToScreen(4)" class="px-4 py-2 rounded-xl bg-[#F59E0B] hover:bg-amber-400 text-[#071C36] font-display text-xs sm:text-sm shadow transition">
+              Celebrate &amp; Continue →
+            </button>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Layout: Quantity Steppers on Left, Sticky Live Summary on Right -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5 items-start">
+          <!-- Left Column: BNB & BPC Unit Quantity Inputs -->
+          <div class="lg:col-span-7 xl:col-span-8 space-y-5">
+            <div class="rounded-2xl bg-[#0A2546]/90 border border-sky-400/35 p-4 sm:p-5 space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-0.5 rounded-md bg-sky-400 text-[#071C36] font-extrabold text-xs">BNB</span>
+                  <h3 class="font-bold text-base sm:text-lg">HP Commercial Laptops</h3>
+                </div>
+                <span class="text-xs text-sky-200 font-semibold">3 eligible series</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="bnb-controls"></div>
+            </div>
+
+            <div class="rounded-2xl bg-[#0A2546]/90 border border-amber-400/35 p-4 sm:p-5 space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-0.5 rounded-md bg-[#F59E0B] text-[#071C36] font-extrabold text-xs">BPC</span>
+                  <h3 class="font-bold text-base sm:text-lg">HP Commercial Desktops &amp; AIO</h3>
+                </div>
+                <span class="text-xs text-amber-200 font-semibold">2 eligible series</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="bpc-controls"></div>
+            </div>
+          </div>
+
+          <!-- Right Column (Sticky): Live Total & ASIA / NON-ASIA Calculator Panel -->
+          <div class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-20 rounded-2xl bg-[#07192E]/95 border border-white/15 p-5 sm:p-6 space-y-5 shadow-xl">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-sky-300 font-bold">Total Calculated Points</p>
+                <p id="total-points" class="font-display text-4xl sm:text-5xl text-[#F59E0B] mt-1">0</p>
+              </div>
+              <span id="active-series-badge" class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-sky-100">0 active series</span>
+            </div>
+
+            <!-- Simultaneous ASIA & NON-ASIA Progress -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="rounded-2xl border-2 border-cyan-400/80 bg-cyan-950/40 p-3.5">
+                <div class="flex items-center justify-between text-xs font-extrabold">
+                  <span class="text-cyan-200">ASIA • 1,250</span>
+                  <span id="asia-pct" class="px-2 py-0.5 rounded-full bg-cyan-400/20 text-cyan-200">0%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-900 mt-2.5 overflow-hidden">
+                  <div id="asia-bar" class="h-full bg-cyan-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <p id="asia-rem" class="text-xs text-cyan-100 font-semibold mt-2">1,250 pts remaining</p>
+              </div>
+
+              <div class="rounded-2xl border-2 border-pink-400/80 bg-pink-950/35 p-3.5">
+                <div class="flex items-center justify-between text-xs font-extrabold">
+                  <span class="text-pink-200">NON-ASIA • 2,500</span>
+                  <span id="nonasia-pct" class="px-2 py-0.5 rounded-full bg-pink-400/20 text-pink-200">0%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-900 mt-2.5 overflow-hidden">
+                  <div id="nonasia-bar" class="h-full bg-pink-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <p id="nonasia-rem" class="text-xs text-pink-100 font-semibold mt-2">2,500 pts remaining</p>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+              <p class="text-[11px] uppercase tracking-wider text-sky-300 font-bold">Active Series Breakdown</p>
+              <p id="breakdown-list" class="text-xs sm:text-sm text-slate-200 mt-1.5">No units entered yet.</p>
+            </div>
+
+            <div class="rounded-xl bg-[#0D2B4E] border border-amber-400/30 p-3.5 text-xs text-sky-100">
+              <p class="font-extrabold text-[#F59E0B]">Applicable only on buying of MOQ product &amp; 72R bid (Enterprise TBM).</p>
+              <p class="mt-1 text-slate-300">Estimate only for planning purposes; not official qualification confirmation.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button type="button" onclick="resetCalculator()" class="flex-1 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-bold transition">
+                ↻ Reset
+              </button>
+              <button type="button" onclick="goToScreen(4)" class="flex-[2] px-4 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-amber-400 text-[#071C36] font-display text-xs sm:text-sm shadow transition">
+                Celebrate &amp; Continue →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: 04 - HURRAY CELEBRATION -->
+    <section id="screen-4" class="screen">
+      <div class="hero-tropical rounded-[1.75rem] p-6 sm:p-10 lg:p-14 text-center shadow-2xl border border-white/60">
+        <div id="hurray-hero" class="hurray-anim inline-block rounded-2xl bg-[#0B2545] border-2 border-[#F59E0B] px-8 py-4 shadow-xl">
+          <p class="font-display text-4xl sm:text-6xl text-[#F59E0B] tracking-wide">🎉 HURRAY! 🎉</p>
+        </div>
+
+        <h2 class="font-display text-2xl sm:text-4xl text-white mt-6 drop-shadow-sm">
+          Savex masti (CMIT) 2027 — <span id="qualified-tier-badge" class="text-[#FFF066]">In Progress</span>!
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base font-semibold text-white/95 max-w-2xl mx-auto">
+          Terms accepted for 18 Dec 2026 – 31 Mar 2027. Current estimate:
+          <strong id="summary-points" class="text-[#FFF066]">0 pts</strong> —
+          ASIA: <strong id="summary-asia" class="text-[#FFF066]">1,250 pts to go</strong> ·
+          NON-ASIA: <strong id="summary-nonasia" class="text-[#FFF066]">2,500 pts to go</strong>.
+        </p>
+
+        <!-- Single Closing CTA Card -->
+        <div class="mt-8 max-w-xl mx-auto rounded-2xl bg-[#0B2545] border-2 border-[#F59E0B] p-6 sm:p-8 text-white shadow-2xl">
+          <p class="text-xs uppercase tracking-[0.18em] text-[#F59E0B] font-extrabold">Closing Call to Action</p>
+          <h3 class="font-display text-xl sm:text-2xl mt-2">Confirm Your CMIT 2027 Orders With Savex</h3>
+          <p class="mt-2.5 text-sm text-sky-100 leading-relaxed">
+            Connect with your Savex representative to complete indemnity formalities, plan travel via Mumbai, Delhi, Chennai, or Kolkata, and lock in your qualifying net-off purchases.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onclick="launchConfetti(190)" class="px-5 py-3 rounded-xl bg-[#F59E0B] hover:bg-amber-400 text-[#0B2545] font-display text-sm transition">
+              🎊 Replay Confetti
+            </button>
+            <button type="button" onclick="goToScreen(3)" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm transition">
+              Revisit Calculator
+            </button>
+            <button type="button" onclick="goToScreen(1)" class="px-5 py-3 rounded-xl bg-sky-500/25 hover:bg-sky-500/35 border border-sky-300/40 text-white font-bold text-sm transition">
+              🏠 Home
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SERIES = [
+      { id: 'alc', category: 'BNB', label: 'ALL ALC', ruleText: '4u = 1pt', unitsPerPt: 4, ptsPerUnit: 1, container: 'bnb-controls' },
+      { id: 'probook', category: 'BNB', label: 'ALL PROBOOK & 600', ruleText: '1u = 1pt', unitsPerPt: 1, ptsPerUnit: 1, container: 'bnb-controls' },
+      { id: 'elitebook', category: 'BNB', label: 'REST ELITEBOOKS', ruleText: '1u = 2pt', unitsPerPt: 1, ptsPerUnit: 2, container: 'bnb-controls' },
+      { id: 'dt200', category: 'BPC', label: 'ALL 200 SERIES DESKTOP', ruleText: '2u = 1pt', unitsPerPt: 2, ptsPerUnit: 1, container: 'bpc-controls' },
+      { id: 'dtRest', category: 'BPC', label: 'REST ALL DT + AIO', ruleText: '1u = 1pt', unitsPerPt: 1, ptsPerUnit: 1, container: 'bpc-controls' }
+    ];
+
+    const TARGET_ASIA = 1250;
+    const TARGET_NON_ASIA = 2500;
+
+    let currentScreen = 1;
+    let historyStack = [1];
+    let termsAccepted = false;
+    const quantities = Object.fromEntries(SERIES.map((s) => [s.id, 0]));
+
+    const consentCheckbox = document.getElementById('consent-checkbox');
+    const consentBtn = document.getElementById('consent-continue-btn');
+    const consentNotice = document.getElementById('consent-notice');
+
+    consentCheckbox.addEventListener('change', () => {
+      termsAccepted = consentCheckbox.checked;
+      consentBtn.disabled = !termsAccepted;
+      consentBtn.setAttribute('aria-disabled', String(!termsAccepted));
+      consentBtn.classList.toggle('opacity-45', !termsAccepted);
+      consentBtn.classList.toggle('cursor-not-allowed', !termsAccepted);
+      consentNotice.classList.toggle('hidden', termsAccepted);
+      renderNavPills();
+    });
+
+    function handleConsentContinue() {
+      if (!termsAccepted) {
+        consentNotice.classList.remove('hidden');
+        consentCheckbox.focus();
+        return;
+      }
+      goToScreen(3);
+    }
+
+    function goToScreen(target, fromBack = false) {
+      if (target < 1 || target > 4) return;
+
+      // Enforce mandatory consent gate before entering Screen 3 or Screen 4
+      if (target >= 3 && !termsAccepted) {
+        currentScreen = 2;
+        renderScreens();
+        consentNotice.classList.remove('hidden');
+        consentCheckbox.focus();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (!fromBack && historyStack[historyStack.length - 1] !== target) {
+        historyStack.push(target);
+      }
+
+      currentScreen = target;
+      renderScreens();
+
+      if (currentScreen === 4) {
+        const hero = document.getElementById('hurray-hero');
+        hero.classList.remove('hurray-anim');
+        void hero.offsetWidth;
+        hero.classList.add('hurray-anim');
+        launchConfetti(170);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goBack() {
+      if (historyStack.length > 1) {
+        historyStack.pop();
+        const prev = historyStack[historyStack.length - 1];
+        goToScreen(prev, true);
+      } else {
+        goToScreen(1, true);
+      }
+    }
+
+    function renderNavPills() {
+      document.querySelectorAll('.nav-pill').forEach((pill) => {
+        const step = Number(pill.dataset.nav);
+        const isActive = step === currentScreen;
+        const isLocked = step >= 3 && !termsAccepted;
+
+        pill.className = 'nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition ' + (
+          isActive
+            ? 'bg-[#0B2545] text-white shadow'
+            : isLocked
+              ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+              : 'bg-slate-100 text-[#0B2545] hover:bg-sky-100'
+        );
+        pill.setAttribute('aria-disabled', String(isLocked));
+      });
+    }
+
+    function renderScreens() {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`screen-${i}`).classList.toggle('active', i === currentScreen);
+      }
+      renderNavPills();
+    }
+
+    function buildCalculatorControls() {
+      SERIES.forEach((s) => {
+        const mount = document.getElementById(s.container);
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-white text-[#0B2545] p-4 shadow-md border border-slate-200';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="font-extrabold text-sm leading-tight">${s.label}</p>
+              <span class="inline-block mt-1 px-2 py-0.5 rounded bg-slate-100 text-[11px] font-bold text-slate-600">${s.ruleText}</span>
+            </div>
+            <span id="pts-${s.id}" class="inline-flex items-center justify-center min-w-[2.25rem] h-7 px-2 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs">🪙 0</span>
+          </div>
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <div class="inline-flex items-center gap-1.5">
+              <button type="button" onclick="adjustQty('${s.id}', -1)" class="w-8 h-8 rounded-lg bg-slate-200 hover:bg-slate-300 font-extrabold text-base leading-none" aria-label="Decrease ${s.label}">−</button>
+              <input id="qty-${s.id}" type="number" min="0" value="0" onchange="setQty('${s.id}', this.value)" class="w-14 h-8 rounded-lg border border-slate-300 text-center font-extrabold text-sm" />
+              <button type="button" onclick="adjustQty('${s.id}', 1)" class="w-8 h-8 rounded-lg bg-[#0B2545] hover:bg-[#153B69] text-white font-extrabold text-base leading-none" aria-label="Increase ${s.label}">+</button>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-500">Slab aligned</span>
+          </div>
+        `;
+        mount.appendChild(card);
+      });
+    }
+
+    function adjustQty(id, delta) {
+      quantities[id] = Math.max(0, (quantities[id] || 0) + delta);
+      document.getElementById(`qty-${id}`).value = quantities[id];
+      recalculate();
+    }
+
+    function setQty(id, val) {
+      quantities[id] = Math.max(0, Math.floor(Number(val) || 0));
+      document.getElementById(`qty-${id}`).value = quantities[id];
+      recalculate();
+    }
+
+    function resetCalculator() {
+      SERIES.forEach((s) => {
+        quantities[s.id] = 0;
+        const input = document.getElementById(`qty-${s.id}`);
+        if (input) input.value = 0;
+      });
+      recalculate();
+    }
+
+    function recalculate() {
+      let totalPts = 0;
+      let activeSeries = 0;
+      const parts = [];
+
+      SERIES.forEach((s) => {
+        const qty = quantities[s.id] || 0;
+        const pts = Math.floor(qty / s.unitsPerPt) * s.ptsPerUnit;
+        totalPts += pts;
+        if (qty > 0) {
+          activeSeries += 1;
+          parts.push(`${s.label}: ${qty}u → ${pts} pts`);
+        }
+        const badge = document.getElementById(`pts-${s.id}`);
+        if (badge) badge.textContent = `🪙 ${pts}`;
+      });
+
+      const asiaPct = Math.min(100, Math.round((totalPts / TARGET_ASIA) * 100));
+      const nonAsiaPct = Math.min(100, Math.round((totalPts / TARGET_NON_ASIA) * 100));
+      const asiaRem = Math.max(0, TARGET_ASIA - totalPts);
+      const nonAsiaRem = Math.max(0, TARGET_NON_ASIA - totalPts);
+
+      const tierLabel = totalPts >= TARGET_NON_ASIA
+        ? 'Non-Asia Tier Qualified'
+        : totalPts >= TARGET_ASIA
+          ? 'Asia Tier Qualified'
+          : 'In Progress';
+
+      document.getElementById('total-points').textContent = totalPts.toLocaleString('en-IN');
+      document.getElementById('active-series-badge').textContent = `${activeSeries} active series`;
+      document.getElementById('asia-pct').textContent = `${asiaPct}%`;
+      document.getElementById('asia-bar').style.width = `${asiaPct}%`;
+      document.getElementById('asia-rem').textContent = asiaRem === 0 ? 'Qualified for ASIA ✓' : `${asiaRem.toLocaleString('en-IN')} pts remaining`;
+
+      document.getElementById('nonasia-pct').textContent = `${nonAsiaPct}%`;
+      document.getElementById('nonasia-bar').style.width = `${nonAsiaPct}%`;
+      document.getElementById('nonasia-rem').textContent = nonAsiaRem === 0 ? 'Qualified for NON-ASIA ✓' : `${nonAsiaRem.toLocaleString('en-IN')} pts remaining`;
+
+      document.getElementById('breakdown-list').textContent = parts.length ? parts.join(' • ') : 'No units entered yet.';
+
+      document.getElementById('qualified-tier-badge').textContent = tierLabel;
+      document.getElementById('summary-points').textContent = `${totalPts.toLocaleString('en-IN')} pts`;
+      document.getElementById('summary-asia').textContent = asiaRem === 0 ? 'ASIA Qualified ✓' : `${asiaRem.toLocaleString('en-IN')} pts to go`;
+      document.getElementById('summary-nonasia').textContent = nonAsiaRem === 0 ? 'NON-ASIA Qualified ✓' : `${nonAsiaRem.toLocaleString('en-IN')} pts to go`;
+    }
+
+    // HTML5 Canvas Confetti
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confetti = [];
+    let rafId = null;
+
+    function resizeConfetti() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti(count = 160) {
+      const palette = ['#F59E0B', '#EC2F78', '#0EA5E9', '#10B981', '#FDE047', '#FFFFFF'];
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 7,
+          h: 4 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 5.5,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          alpha: 1
+        });
+      }
+      if (!rafId) stepConfetti();
+    }
+
+    function stepConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confetti.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        p.vy += 0.04;
+        if (p.y > canvas.height * 0.85) p.alpha -= 0.035;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+
+      confetti = confetti.filter((p) => p.alpha > 0 && p.y < canvas.height + 40);
+      rafId = confetti.length ? requestAnimationFrame(stepConfetti) : null;
+    }
+
+    buildCalculatorControls();
+    recalculate();
+    renderScreens();
+  </script>
+</body>
+</html>
